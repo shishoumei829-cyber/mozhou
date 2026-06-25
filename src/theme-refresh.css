@@ -1,0 +1,387 @@
+/**
+ * TimeWalker UI overrides — 克制高级色 + 探索页居中 + 地图全屏可关闭
+ */
+
+:root {
+  --sk: #9a8468;
+  --sk-l: #e8e4dc;
+  --sk-p: #f4f2ed;
+  --sk-m: #6e5f4a;
+  --accent: #1a1a1c;
+  --accent-brand: #9a8468;
+  --accent-brand-soft: rgba(154, 132, 104, 0.12);
+  --ink: #1a1a1c;
+  --ink-m: #5c5c60;
+  --ink-s: #86868b;
+  --bg: #f8f8fa;
+  --surface: #ffffff;
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 0.22s;
+}
+
+/* —— 探索首页：仅主按钮，垂直居中 —— */
+.explore-home--minimal {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--page-px) calc(56px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.explore-home--minimal.is-session-active .explore-home-center {
+  flex: 0 0 auto;
+  padding-top: 32px;
+  padding-bottom: 12px;
+}
+
+.explore-home-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 24px 0;
+}
+
+.explore-home-nearby {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+
+.explore-home-nearby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 0.5px solid var(--bd);
+  overflow: hidden;
+}
+
+.explore-home-nearby-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 0.5px solid var(--bd);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-home-nearby-row:last-child {
+  border-bottom: none;
+}
+
+.explore-home-nearby-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.explore-home-nearby-meta {
+  font-size: 11px;
+  color: var(--ink-s);
+  line-height: 1.35;
+}
+
+.explore-home-nearby-more {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 0.5px solid var(--bd);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--accent-brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explore-home-nearby-hint {
+  font-size: 12px;
+  color: var(--ink-s);
+  text-align: center;
+  padding: 16px 0;
+}
+
+.home-launch-location {
+  font-size: 11px;
+  color: var(--ink-s);
+  margin: 0;
+}
+
+.home-launch-fab.is-active .home-launch-fab-core {
+  background: var(--accent-brand);
+  color: #fff;
+}
+
+.explore-home-status {
+  max-width: 300px;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.88);
+  border: 0.5px solid var(--bd);
+  box-shadow: var(--shadow-sm);
+}
+
+.explore-home-status.is-warn {
+  border-color: rgba(180, 120, 40, 0.2);
+}
+
+.explore-home-status-text {
+  font-size: 12px;
+  color: var(--ink-m);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.explore-home-status-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.explore-home-status-link {
+  border: none;
+  background: none;
+  color: var(--accent-brand);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+@keyframes launchRingBreathe {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.35;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.08);
+    opacity: 0;
+  }
+}
+
+.home-launch-fab {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.home-launch-fab:active {
+  transform: scale(0.96);
+}
+
+.home-launch-fab-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(154, 132, 104, 0.35);
+  animation: launchRingBreathe 2.8s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+.home-launch-fab-ring--inner {
+  inset: 14px;
+  animation-delay: 0.9s;
+}
+
+.home-launch-fab-core {
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 0.5px solid rgba(154, 132, 104, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 28px rgba(26, 26, 28, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-brand);
+}
+
+.home-launch-caption {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-align: center;
+}
+
+.home-launch-subcaption {
+  font-size: 12px;
+  color: var(--ink-s);
+  margin: 0;
+  text-align: center;
+  max-width: 260px;
+  line-height: 1.45;
+}
+
+/* 覆盖旧版卡片式启动按钮 */
+.home-launch-btn-inner.tw-primary-card,
+.explore-secondary-nav,
+.explore-stat-card,
+.explore-tags-line,
+.explore-home-header {
+  display: none !important;
+}
+
+/* —— 地图全屏 —— */
+.timewalker-phone.is-map-expanded .map-tab.is-expanded {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg);
+}
+
+.timewalker-phone.is-map-expanded .bottom-nav {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-tab-surface {
+  isolation: isolate;
+}
+
+.map-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.map-controls > * {
+  pointer-events: auto;
+}
+
+.map-expand-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.map-expanded-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+.map-expanded-done {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.map-expanded-done:active {
+  opacity: 0.88;
+}
+
+.map-btn {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 14px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0.5px solid var(--bd);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  color: var(--ink);
+  transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.map-btn:active {
+  transform: none;
+  opacity: 0.9;
+}
+
+.map-btn.collapse {
+  display: none;
+}
+
+/* —— Tab / 顶栏微调 —— */
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.nav-tab.active::before {
+  background: var(--accent-brand);
+}
+
+[data-theme='dark'] {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --ink: #f5f5f7;
+  --accent: #f5f5f7;
+  --accent-brand: #c9b896;
+  --sk-p: #2c2c2e;
+}
+
+[data-theme='dark'] .explore-home--minimal {
+  background: var(--bg);
+}
+
+[data-theme='dark'] .home-launch-fab-core {
+  background: #2c2c2e;
+  border-color: rgba(201, 184, 150, 0.25);
+}
+
+[data-theme='dark'] .map-expanded-bar {
+  background: linear-gradient(180deg, rgba(28, 28, 30, 0.95) 0%, transparent 100%);
+}
+
+[data-theme='dark'] .map-expanded-done {
+  background: #f5f5f7;
+  color: #1c1c1e;
+}
